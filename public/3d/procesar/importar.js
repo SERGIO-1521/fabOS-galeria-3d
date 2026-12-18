@@ -403,6 +403,9 @@ function prepararMallas(escena, { sinMateriales }) {
         } else {
             o.material = Array.isArray(o.material) ? o.material.map(aPBR) : aPBR(o.material);
         }
+        // Varios materiales sin grupos (pasa en algunos FBX): three.js no dibuja
+        // ni exporta esa malla. Se queda con el primero, que es el que usa toda.
+        if (Array.isArray(o.material) && !o.geometry.groups.length) o.material = o.material[0];
         if (!o.name) o.name = `Pieza ${n}`;
     });
     if (!n) throw new Error('El archivo no tiene ninguna malla 3D (¿es un dibujo 2D o solo curvas?).');
